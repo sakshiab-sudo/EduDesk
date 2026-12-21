@@ -1,0 +1,206 @@
+/* Colours (day mode) */
+:root {
+    --ink: #3a2a20;
+    --wood: #e8d4b0;
+    --cherry: #640618;
+    --blue: #a4b4bd;
+    --sage: #a2a988;
+    --olive: #6c6843;
+    --paper: #fdf8ee;
+    --soft: #dde3e3;
+    --link: #6c6843;
+    --remove: #640618;
+}
+/* Colours (night mode) */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f1e6d2;
+    --wood: #201a17;
+    --paper: #322a25;
+    --olive: #55532f;
+    --sage: #5d6647;
+    --soft: #463c35;
+    --link: #c5c99a;
+    --remove: #ff9d9d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, serif; }
+[hidden] { display: none !important; }
+body { color: var(--ink); background: var(--wood); }
+
+button { padding: 7px 14px; cursor: pointer; border: 0; border-radius: 6px; background: var(--cherry); color: #fdf8ee; }
+button:hover { filter: brightness(1.15); }
+input[type=text], input[type=url] { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--blue); border-radius: 6px; }
+input[type=number] { width: 4em; }
+
+/* Line icons */
+.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Day / night switch: sun, switch, moon side by side */
+.corner { display: flex; justify-content: flex-end; padding: 12px 24px 0; }
+.switch { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.switch input { appearance: none; position: relative; width: 40px; height: 22px; border-radius: 20px; background: var(--blue); cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: white; }
+.switch input:checked { background: var(--cherry); }
+.switch input:checked::after { left: 21px; }
+
+/* Page layout */
+.main {
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px;
+    min-height: 100vh; padding: 24px 24px 100px;
+}
+
+/* Photo and task list */
+.user, .todo { width: 260px; background: var(--paper); box-shadow: 0 6px 16px rgb(0 0 0 / .15); }
+.user { display: flex; align-items: center; justify-content: center; height: 260px; overflow: hidden; cursor: pointer; border: 8px solid var(--paper); border-radius: 6px; }
+.user img { width: 100%; height: 100%; object-fit: cover; }
+
+.todo { display: flex; flex-direction: column; gap: 12px; height: 340px; margin-top: 20px; padding: 16px; border-top: 10px solid var(--blue); border-radius: 8px; }
+#taskForm, #linkForm { display: flex; gap: 6px; }
+#taskList { flex: 1; overflow-y: auto; list-style: none; }
+#taskList li { display: flex; align-items: center; gap: 10px; min-height: 36px; border-bottom: 1px solid var(--blue); }
+#taskList span { flex: 1; overflow-wrap: anywhere; }
+#taskList input:checked + span { text-decoration: line-through; opacity: .5; }
+#taskList button { background: none; color: var(--link); padding: 4px; }
+
+/* Resource cards (drag the bottom-right corner to resize) */
+#cards { flex: 1; min-width: min(320px, 100%); display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 20px; }
+.card {
+    display: flex; flex-direction: column; gap: 8px; padding: 12px;
+    width: 360px; height: 300px; min-width: 220px; min-height: 180px; max-width: 100%;
+    resize: both; overflow: hidden;
+    background: var(--paper); border-top: 8px solid var(--sage); border-radius: 10px;
+}
+.card span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: bold; }
+.card .view { flex: 1; min-height: 0; width: 100%; border: 0; object-fit: cover; background: var(--soft); }
+.card div { display: flex; justify-content: space-between; align-items: center; padding-right: 14px; }
+.card a { color: var(--link); }
+.card button { background: none; color: var(--remove); }
+
+/* Bottom taskbar */
+.taskbar { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; padding: 7px 12px; background: var(--olive); border-radius: 14px; }
+.taskbar button { display: flex; align-items: center; justify-content: center; width: 52px; height: 40px; padding: 0; background: var(--paper); color: var(--ink); }
+.taskbar button:hover { transform: translateY(-4px); }
+
+/* Pop-up boxes */
+dialog { margin: auto; width: min(480px, 92vw); padding: 24px; text-align: center; color: var(--ink); background: var(--paper); border: 0; border-top: 10px solid var(--sage); border-radius: 14px; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog > * { margin-bottom: 14px; }
+#clock { font-size: 56px; }
+#week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+#week div { padding: 10px 0; font-size: 14px; border-radius: 8px; background: var(--soft); }
+#week div.done { background: var(--sage); font-weight: bold; }
+
+/* Details from the original design */
+.user { border-color: white; }
+[data-theme="dark"] .user { border-color: var(--paper); }
+[data-theme="dark"] input { background: #27211d; color: var(--ink); }
+.todo h2 { font-size: 22px; }
+#taskList input { width: 17px; height: 17px; accent-color: #6c6843; }
+.card { box-shadow: 0 6px 16px rgb(0 0 0 / .14); }
+.card .view { border-radius: 6px; }
+.card p.view { display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+a.view { display: block; overflow: hidden; }
+a.view img { width: 100%; height: 100%; object-fit: cover; }
+dialog { max-height: 85vh; }
+dialog > form:last-child { margin-bottom: 0; }
+#clock { font-variant-numeric: tabular-nums; }
+.taskbar { border-bottom: 3px solid #4d4a2e; box-shadow: 0 8px 20px rgb(0 0 0 / .25); }
+:focus-visible { outline: 3px solid var(--cherry); outline-offset: 2px; }
+
+/* Animations */
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes pop { from { opacity: 0; scale: .92; } }
+.user, .todo, .card { animation: rise .5s ease both; }
+dialog[open] { animation: pop .25s ease; }
+button { transition: transform .15s; }
+button:active { transform: scale(.94); }
+.switch input::after { transition: left .2s; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Dictionary */
+#wordForm { display: flex; gap: 6px; }
+#meaning { white-space: pre-line; text-align: left; line-height: 1.5; max-height: 40vh; overflow-y: auto; }
+
+/* Thick frames: red around the photo, blue around the checklist */
+.user, [data-theme="dark"] .user { border: 10px solid var(--cherry); border-radius: 14px; }
+.todo { border: 10px solid var(--blue); border-radius: 14px; }
+
+/* Smooth transitions */
+body, .user, .todo, .card, dialog { transition: background-color .4s, color .4s, transform .25s, box-shadow .25s; }
+.user:hover, .todo:hover, .card:hover { box-shadow: 0 12px 24px rgb(0 0 0 / .25); }
+.user:hover { transform: scale(1.02); }
+button, .taskbar button { transition: transform .2s, filter .2s; }
+input { transition: border-color .2s, background-color .3s; }
+input[type=text]:focus, input[type=url]:focus { border-color: var(--cherry); }
+#taskList li { transition: padding .2s; }
+#taskList li:hover { padding-left: 6px; }
+#taskList span { transition: opacity .3s; }
+.card a { transition: opacity .2s; }
+.card a:hover { opacity: .6; }
+
+/* The entry animation must not block the hover effect */
+.user, .todo, .card { animation-fill-mode: backwards; }
+
+/* Wooden desk background (covers the whole screen) */
+body { min-height: 100vh; background: var(--wood) url("images/studyboard.png") center / cover fixed; }
+[data-theme="dark"] body { background-image: linear-gradient(rgb(20 12 8 / .65), rgb(20 12 8 / .65)), url("images/studyboard.png"); }
+
+/* Soft warm glow in the four corners (clicks pass through it) */
+body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(circle at top left, rgb(255 214 140 / .55), transparent 30%),
+        radial-gradient(circle at top right, rgb(255 214 140 / .55), transparent 30%),
+        radial-gradient(circle at bottom left, rgb(255 214 140 / .45), transparent 30%),
+        radial-gradient(circle at bottom right, rgb(255 214 140 / .45), transparent 30%);
+}
+[data-theme="dark"] body::after { opacity: .4; }
+
+/* Glow around the boxes */
+.user { box-shadow: 0 0 18px rgb(255 205 130 / .8); }
+.todo { box-shadow: 0 0 18px rgb(190 225 255 / .8); }
+.card, .taskbar { box-shadow: 0 0 14px rgb(255 220 160 / .6); }
+.user:hover { box-shadow: 0 0 30px rgb(255 190 110); }
+.todo:hover { box-shadow: 0 0 30px rgb(175 220 255); }
+.card:hover, .taskbar button:hover { box-shadow: 0 0 24px rgb(255 215 140); }
+
+/* Keeps the sun and moon easy to see on the wood */
+.switch { padding: 6px 12px; border-radius: 20px; background: var(--paper); box-shadow: 0 0 12px rgb(255 220 160 / .7); }
+
+/* Yellow gingham carpet. The margin lets the wood show as a border */
+.main, [data-theme="dark"] .main {
+    margin: 10px 22px 22px; min-height: calc(100vh - 80px); padding: 40px 30px 90px;
+    border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+    background-color: #fcf9ef;
+    background-image:
+        repeating-linear-gradient(0deg, rgb(222 198 125 / .26) 0 11px, transparent 11px 24px),
+        repeating-linear-gradient(90deg, rgb(222 198 125 / .26) 0 11px, transparent 11px 24px);
+}
+[data-theme="dark"] .main { background-color: #4a422c; }
+
+/* Tape holding up the photo */
+.main > div { position: relative; }
+.main > div::before {
+    content: ""; position: absolute; z-index: 2; top: -14px; left: 80px;
+    width: 100px; height: 30px; transform: rotate(-4deg);
+    background: rgb(232 214 170 / .85); box-shadow: 0 2px 4px rgb(0 0 0 / .2);
+    border-left: 3px dotted rgb(255 255 255 / .8); border-right: 3px dotted rgb(255 255 255 / .8);
+}
+
+
+/* Today's Task as a spiral notepad */
+.todo { position: relative; border-width: 30px 4px 4px; border-radius: 10px; }
+.todo::before {
+    content: ""; position: absolute; top: -40px; left: 10px; right: 10px; height: 22px;
+    background: repeating-linear-gradient(90deg, transparent 0 9px, #777 9px 11px, #eee 11px 14px, #777 14px 16px, transparent 16px 25px);
+}
+#taskList {
+    background:
+        linear-gradient(90deg, transparent 26px, #e58b8b 26px 28px, transparent 28px),
+        repeating-linear-gradient(transparent 0 35px, var(--blue) 35px 36px);
+    background-attachment: local; /* lines scroll with the tasks */
+}
+#taskList li { height: auto; min-height: 36px; border: 0; }
+#taskList li:hover { padding-left: 0; }
+#taskList span { padding-left: 6px; line-height: 36px; }

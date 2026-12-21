@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="DASHBOARDS.css">
+    <title>EduDesk | Dashboard</title>
+</head>
+<body>
+    <header class="corner">
+        <label class="switch" title="Day or night mode">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg>
+            <input type="checkbox" id="theme" aria-label="Night mode">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+        </label>
+    </header>
+
+    <div class="main">
+        <div>
+            <label class="user" title="Click to upload an image">
+                <span id="hint">Add Your Image</span>
+                <img id="preview" alt="Your uploaded image" hidden>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+            </label>
+
+            <div class="todo">
+                <h2>Today's Task</h2>
+                <form id="taskForm">
+                    <input type="text" id="TODO" placeholder="Add a task" maxlength="100" autocomplete="off">
+                    <button>Add</button>
+                </form>
+                <ul id="taskList"></ul>
+            </div>
+        </div>
+
+        <section id="cards" aria-label="My resources"></section>
+    </div>
+
+    <aside class="taskbar">
+        <button id="timer" title="Timer" aria-label="Timer">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2h6M12 2v3"/></svg>
+        </button>
+        <button id="streak" title="Streak" aria-label="Streak">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-8-6-13-4 3-4 7-3 9-2 0-3-2-3-3-1 2-2 4-2 7 0 4 3 7 7 7z"/></svg>
+        </button>
+        <button id="addButton" title="Add resources" aria-label="Add resources">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="dictionary" title="Dictionary" aria-label="Dictionary">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a3 3 0 0 1 3-3h13v18H7a2 2 0 0 0 0 0c-4 0-4 0-3-1zM4 19a2 2 0 0 1 2-2h14"/></svg>
+        </button>
+    </aside>
+
+    <dialog id="wordBox">
+        <h2>Dictionary</h2>
+        <form id="wordForm">
+            <input type="text" id="word" placeholder="Type an English word" required>
+            <button>Search</button>
+        </form>
+        <p id="meaning"></p>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="timerBox">
+        <h2>Study Timer</h2>
+        <p id="clock">00:00:00</p>
+        <p>Time studied today</p>
+        <button id="startStop">Start</button>
+        <button id="reset">Reset today</button>
+        <p><label>Remind me after <input type="number" id="remind" min="1"> minutes away</label></p>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="streakBox">
+        <h2>Your Streak</h2>
+        <p id="streakCount"></p>
+        <div id="week"></div>
+        <p>A day counts when all its tasks are ticked.</p>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="resourceBox">
+        <h2>Add a resource</h2>
+        <p><label>From your device <input type="file" id="fileInput" multiple></label></p>
+        <form id="linkForm">
+            <input type="url" id="link" placeholder="Paste a YouTube link" required>
+            <button>Add video</button>
+        </form>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="awayBox">
+        <h2>Welcome back!</h2>
+        <p id="awayText"></p>
+        <form method="dialog"><button>Back to work</button></form>
+    </dialog>
+
+    <script src="DASHBOARDS.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 5rem 5%;
+  background: url("./assets/mainPage.jpg") center right / cover no-repeat;
+  color: #1F1A17;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 640px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: Georgia, serif;
+  font-size: clamp(4rem, 7vw, 6rem);
+  line-height: 1;
+}
+
+.logo {
+  width: clamp(104px, 10vw, 136px);
+  height: clamp(104px, 10vw, 136px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.intro {
+  font-family: system-ui, sans-serif;
+  font-size: 2.2rem;
+  padding: 20px;
+}
+
+
+
+.btn {
+  padding: 0.9rem 2rem;
+  border: 2px solid #1F1A17;
+  border-radius: 8px;
+  font-family: system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.Sign {
+  background: #1F1A17;
+  color: #FAF8F5;
+}
+
+.Login {
+  background: #FAF8F5;
+  color: #1F1A17;
+}
