@@ -217,6 +217,24 @@ function addResource(item) {
     };
 }
 
+// Make the carpet big enough for every card, so no card hangs outside it
+function growCarpet() {
+    let right = 0;
+    let bottom = 0;
+    for (const card of document.querySelectorAll(".card")) {
+        const box = card.getBoundingClientRect();
+        right = Math.max(right, box.right + scrollX);
+        bottom = Math.max(bottom, box.bottom + scrollY);
+    }
+    const main = document.querySelector(".main");
+    const top = main.getBoundingClientRect().top + scrollY;
+    main.style.minHeight = Math.max(innerHeight - 80, bottom + 90 - top) + "px"; // 90 = room for the taskbar
+    document.body.style.minWidth = right + 52 + "px"; // 30 carpet padding + 22 wood border
+}
+window.addEventListener("resize", growCarpet);
+
+let topCard = 1; // the card that was moved last sits on top
+
 function addCard(key, item) {
     const card = document.createElement("div");
     card.className = "card";
@@ -271,7 +289,9 @@ function addCard(key, item) {
     card.querySelector("button").onclick = function () {
         resourceStore().delete(key);
         localStorage.removeItem("ed-size-" + key);
+        localStorage.removeItem("ed-pos-" + key);
         card.remove();
+        growCarpet();
     };
 
     // restore the size, and save it after you drag the corner
@@ -280,9 +300,38 @@ function addCard(key, item) {
     card.style.height = size[1] || "";
     card.onmouseup = function () {
         if (card.isConnected) save("size-" + key, card.style.width + "," + card.style.height);
+        growCarpet();
+    };
+
+    // move the card by dragging its title
+    const place = load("pos-" + key, "0px,0px").split(","); // saved as "left,top"
+    card.style.left = place[0];
+    card.style.top = place[1];
+    name.title = "Drag to move";
+    name.onpointerdown = function (event) {
+        const startX = event.clientX - parseInt(card.style.left);
+        const startY = event.clientY - parseInt(card.style.top);
+        name.setPointerCapture(event.pointerId); // keep following the mouse, even over a video
+        card.style.zIndex = ++topCard; // bring this card to the front
+
+        name.onpointermove = function (move) {
+            card.style.left = move.clientX - startX + "px";
+            card.style.top = move.clientY - startY + "px";
+
+            // do not let the card leave the left or top of the page
+            const box = card.getBoundingClientRect();
+            if (box.left < 0) card.style.left = parseInt(card.style.left) - box.left + "px";
+            if (box.top + scrollY < 0) card.style.top = parseInt(card.style.top) - (box.top + scrollY) + "px";
+            growCarpet();
+        };
+        name.onpointerup = function () {
+            name.onpointermove = null;
+            save("pos-" + key, card.style.left + "," + card.style.top);
+        };
     };
 
     $("cards").append(card);
+    growCarpet();
 }
 
 $("addButton").onclick = function () {

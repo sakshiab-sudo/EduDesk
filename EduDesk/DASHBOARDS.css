@@ -204,3 +204,13 @@ body::after {
 #taskList li { height: auto; min-height: 36px; border: 0; }
 #taskList li:hover { padding-left: 0; }
 #taskList span { padding-left: 6px; line-height: 36px; }
+
+/* Cards move by dragging their title */
+.card { position: relative; }
+.card span { cursor: grab; user-select: none; touch-action: none; }
+.card span:active { cursor: grabbing; }
+
+/* The cards own area keeps one width, so a wider carpet never re-arranges them */
+#cards { max-width: calc(100vw - 420px); }
+/* The day/night switch stays on screen when the page scrolls sideways */
+.switch { position: sticky; right: 24px; }
