@@ -1,4 +1,3 @@
-EduDesk
 EduDesk is a browser-based virtual study desk that brings your everyday study tools and resources into one clean workspace. 
 Instead of bouncing between a dozen open tabs, students can manage daily tasks, track their study time, pull up notes or videos, and stay focused, all from a single dashboard.
 
